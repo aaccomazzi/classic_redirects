@@ -121,7 +121,7 @@ def parse_params(raw, method):
 # The request
 
 @dataclass
-class Request:
+class LegacyRequest:
     method: str = "GET"
     endpoint: str = ""       # script name (cgi-bin) or first path segment (htdocs)
     path_info: str = ""      # whatever follows the endpoint in the path

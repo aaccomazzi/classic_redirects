@@ -144,7 +144,7 @@ def request_from_env(env, stdin=None):
     path = unescape(as_bytestr(uri.split("?", 1)[0]))
     path = re.sub(r"^/{2,}", "/", path)  # "//cgi-bin/..." (keep "https://" in path_info)
 
-    req = Request(method=method)
+    req = LegacyRequest(method=method)
     if path == "/cgi-bin" or path.startswith("/cgi-bin/"):
         req.is_cgi = True
         seg, _, tail = path[len("/cgi-bin/"):].partition("/")
